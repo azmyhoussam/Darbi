@@ -1,5 +1,6 @@
 import Header from "../components/Header";
 import "../style/Hero.css";
+import Map from "../components/Map";
 export default function App(){
     return(
         <div>
@@ -21,6 +22,7 @@ export default function App(){
                 <section className="map-section">
                     <h2>Explore Moroccan Cities</h2>
                     <p>Discover weather conditions across Morocco</p>
+                    <Map/>
                 </section>
                 <section className="forecast-section">
                     <h2>7-Day Weather Forecast</h2>
@@ -33,6 +35,7 @@ export default function App(){
                     <p>Monitor air pollution levels across Moroccan cities</p>
                 </section>
             </main>
+            
         </div>
 
     )
