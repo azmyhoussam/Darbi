@@ -1,7 +1,22 @@
 import Header from "../components/Header";
 import "../style/Hero.css";
 import Map from "../components/Map";
+import useWeather from "../hooks/useWeather";
+import { useState } from "react";
+import cities from "../data/cities";
+import CitySearch from "../components/CitySearch";
+
+
 export default function App(){
+    const [selectedCity,setSelectedCity]=useState(1);
+    const activeCity = cities.find((city) =>  city.id === selectedCity);
+    const { data , loading , error } = useWeather(
+        activeCity.latitude,
+        activeCity.longitude
+    );
+    
+    
+    
     return(
         <div>
             <Header/>
@@ -13,8 +28,12 @@ export default function App(){
                         <p>Stay updated with real-time and air quality across Moroccan cities</p>
                     </div>
                     <div className="weather-card">
-                        <h3>Casablanca</h3>
-                        <h2>24°C</h2>
+                        <h3><CitySearch setSelectedCity={setSelectedCity}/></h3>
+                        <h2>
+                            {loading
+                                    ?"loading..."
+                                    : `${data?.current?.temperature_2m}°C`}
+                        </h2>
                         <p>Partly Cloud</p>
                     </div>
 
