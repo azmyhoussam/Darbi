@@ -6,6 +6,7 @@ import { useState } from "react";
 import cities from "../data/cities";
 import CitySearch from "../components/CitySearch";
 import useAirQuality from "../hooks/useAirQuality";
+import { LineChart , Line , XAxis , YAxis , CartesianGrid , Tooltip , ResponsiveContainer} from "recharts" ;
 
 function getWeatherDescription(code){
     switch(code){
@@ -28,7 +29,12 @@ export default function App(){
         activeCity.latitude,
         activeCity.longitude
     );
-    
+
+    // hadi  vraible dyal graph
+    const chartData = data?.hourly?.time.map((time,index)=>({
+        time : time,
+        temperature: data.hourly.temperature_2m[index]
+    }));
     
     
     return(
@@ -61,7 +67,7 @@ export default function App(){
                     <h2>7-Day Weather Forecast</h2>
                     <div className="forecast-list">
                         {data?.daily?.time.map((day , index)=>(
-                            <div>
+                            <div key={day}>
                                 <p>day: {day}</p>
                                 <p>max: {data.daily.temperature_2m_max[index]}</p>  
                                 <p>min: {data.daily.temperature_2m_min[index]}</p> 
@@ -70,6 +76,20 @@ export default function App(){
                             </div>
                         ))}
                     </div>
+                </section>
+                <section className="chart-section">
+                        <h2>Temperature chart</h2>
+                        <ResponsiveContainer width="100%" height={300}>
+                            <LineChart data={chartData}>
+                                <XAxis dataKey="time"/>
+                                <YAxis/>
+                                <CartesianGrid strokeDasharray="3 3"/>
+                                <Tooltip />
+                                <Line type="monotone"
+                                    dataKey="temperature"
+                                    />
+                            </LineChart>
+                        </ResponsiveContainer>
                 </section>
                 <section className="air-quality-section">
                     {airLoading && <p> loading...</p>}
