@@ -7,7 +7,15 @@ import cities from "../data/cities";
 import CitySearch from "../components/CitySearch";
 import useAirQuality from "../hooks/useAirQuality";
 
-
+function getWeatherDescription(code){
+    switch(code){
+        case 0: return "clear sky- سماء صافية";
+        case 1: return "Mainly clear -صحو غالباً ";
+        case 2: return "partly cloudy - غائم جزئياً";
+        case 3: return "Overcast -غائم ";
+        default: return "Unknow weather - حالة الطقس غير معروفة";
+    }
+}
 export default function App(){
     const [selectedCity,setSelectedCity]=useState(1);
     const activeCity = cities.find((city) =>  city.id === selectedCity);
@@ -51,9 +59,17 @@ export default function App(){
                 </section>
                 <section className="forecast-section">
                     <h2>7-Day Weather Forecast</h2>
-                    <p>
-                        Weather forecast for the next 7 days
-                    </p>
+                    <div className="forecast-list">
+                        {data?.daily?.time.map((day , index)=>(
+                            <div>
+                                <p>day: {day}</p>
+                                <p>max: {data.daily.temperature_2m_max[index]}</p>  
+                                <p>min: {data.daily.temperature_2m_min[index]}</p> 
+                                <p>{getWeatherDescription(data.daily.weather_code[index])}</p> 
+                                
+                            </div>
+                        ))}
+                    </div>
                 </section>
                 <section className="air-quality-section">
                     {airLoading && <p> loading...</p>}
@@ -68,6 +84,7 @@ export default function App(){
                     <h2>{airData?.current?.european_aqi}</h2>
                     <p>Monitor air pollution levels across Moroccan cities</p>
                 </section>
+
             </main>
             
         </div>
