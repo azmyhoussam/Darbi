@@ -5,12 +5,18 @@ import useWeather from "../hooks/useWeather";
 import { useState } from "react";
 import cities from "../data/cities";
 import CitySearch from "../components/CitySearch";
+import useAirQuality from "../hooks/useAirQuality";
 
 
 export default function App(){
     const [selectedCity,setSelectedCity]=useState(1);
     const activeCity = cities.find((city) =>  city.id === selectedCity);
     const { data , loading , error } = useWeather(
+        activeCity.latitude,
+        activeCity.longitude
+    );
+
+    const {data:airData   , loading:airLoading, error: airError }=useAirQuality(
         activeCity.latitude,
         activeCity.longitude
     );
@@ -50,7 +56,16 @@ export default function App(){
                     </p>
                 </section>
                 <section className="air-quality-section">
-                    <h2>Air Quality in morocco</h2>
+                    {airLoading && <p> loading...</p>}
+                    {airError && <p>{airError}</p>}
+                    <h3>-PM10:</h3>
+                    <h2>{airData?.current?.pm10}μg/m³</h2>
+
+                    <h3>-PM2.5:</h3>
+                    <h2>{airData?.current?.pm2_5} μg/m³</h2>
+
+                    <h3>-European AQI:</h3>
+                    <h2>{airData?.current?.european_aqi}</h2>
                     <p>Monitor air pollution levels across Moroccan cities</p>
                 </section>
             </main>
