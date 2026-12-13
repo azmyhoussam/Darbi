@@ -49,7 +49,23 @@ export default function App(){
                         <p>Stay updated with real-time and air quality across Moroccan cities</p>
                     </div>
                     
+                </section>
+                <section className="weather-card">
+                        <h3>
+                            <CitySearch setSelectedCity={setSelectedCity} />
+                        </h3>
 
+                        {error && (
+                            <ErrorMessage message={error} onRetry={retry} />
+                        )}
+
+                        <h2>
+                            {loading ? "loading..." : `${data?.current?.temperature_2m}°C`}
+                        </h2>
+
+                        <p>
+                            {getWeatherDescription(data?.current?.weather_code)}
+                        </p>
                 </section>
                 <section className="map-section">
                     <h2>Explore Moroccan Cities</h2>
