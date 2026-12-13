@@ -7,6 +7,7 @@ import cities from "../data/cities";
 import CitySearch from "../components/CitySearch";
 import useAirQuality from "../hooks/useAirQuality";
 import { LineChart , Line , XAxis , YAxis , CartesianGrid , Tooltip , ResponsiveContainer} from "recharts" ;
+import ErrorMessage from "../components/ErrorMessage";
 
 function getWeatherDescription(code){
     switch(code){
@@ -20,7 +21,7 @@ function getWeatherDescription(code){
 export default function App(){
     const [selectedCity,setSelectedCity]=useState(1);
     const activeCity = cities.find((city) =>  city.id === selectedCity);
-    const { data , loading , error } = useWeather(
+    const { data , loading , error , retry} = useWeather(
         activeCity.latitude,
         activeCity.longitude
     );
@@ -47,21 +48,13 @@ export default function App(){
                         <h1>Discover the weather in Morocco</h1>
                         <p>Stay updated with real-time and air quality across Moroccan cities</p>
                     </div>
-                    <div className="weather-card">
-                        <h3><CitySearch setSelectedCity={setSelectedCity}/></h3>
-                        <h2>
-                            {loading
-                                    ?"loading..."
-                                    : `${data?.current?.temperature_2m}°C`}
-                        </h2>
-                        <p>Partly Cloud</p>
-                    </div>
+                    
 
                 </section>
                 <section className="map-section">
                     <h2>Explore Moroccan Cities</h2>
                     <p>Discover weather conditions across Morocco</p>
-                    <Map/>
+                    <Map activeCity={activeCity}/>
                 </section>
                 <section className="forecast-section">
                     <h2>7-Day Weather Forecast</h2>

@@ -5,7 +5,10 @@ export default function useWeather(latitude, longitude) {
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
-
+    const [retryCount ,setRetryCount] = useState(0)
+    function retry (){
+        setRetryCount(prev => prev +1)
+    }
     useEffect(() => {
         const controller = new AbortController();
 
@@ -40,7 +43,7 @@ export default function useWeather(latitude, longitude) {
             controller.abort();
         };
 
-    }, [latitude, longitude]);
+    }, [latitude, longitude , retryCount]);
 
-    return { data, loading, error };
+    return { data, loading, error , retry };
 }
