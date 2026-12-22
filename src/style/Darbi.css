@@ -1,0 +1,313 @@
+
+/* ========== GLOBAL ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    color: #172554;
+}
+
+.main-content {
+    width: 92%;
+    max-width: 1350px;
+    margin: 30px auto;
+}
+
+/* ========== HEADER ========== */
+.header-container {
+    background: white;
+    border-bottom: 1px solid #e5eaf2;
+    position: relative;
+    z-index: 1000;
+}
+
+.navbar {
+    max-width: 1350px;
+    width: 92%;
+    min-height: 72px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: #2563eb;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-links li {
+    color: #475569;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nav-links li:hover {
+    color: #2563eb;
+}
+
+/* ========== HERO ========== */
+.hero {
+    background: #e8f1ff;
+    padding: 55px 45px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+    color: #172554;
+}
+
+.hero-content p {
+    color: #64748b;
+    font-size: 17px;
+}
+
+/* ========== COMMON CARDS ========== */
+.weather-card,
+.map-section,
+.forecast-section,
+.chart-section,
+.air-quality-section {
+    background: white;
+    border: 1px solid #e7edf5;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 24px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.map-section h2,
+.forecast-section h2,
+.chart-section h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: #172554;
+}
+
+.map-section > p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+/* ========== DASHBOARD LAYOUT ========== */
+@media (min-width: 900px) {
+    .main-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+    }
+
+    .hero,
+    .forecast-section {
+        grid-column: 1 / -1;
+    }
+
+    .weather-card,
+    .map-section,
+    .forecast-section,
+    .chart-section,
+    .air-quality-section,
+    .hero {
+        margin-bottom: 0;
+        min-width: 0;
+    }
+
+    .map-section .leaflet-container {
+        height: 340px;
+    }
+}
+
+/* ========== WEATHER ========== */
+.weather-card select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dbe3ef;
+    border-radius: 9px;
+    background: white;
+    color: #172554;
+    font-size: 16px;
+    outline: none;
+}
+
+.weather-card select:focus {
+    border-color: #2563eb;
+}
+
+.weather-card h2 {
+    color: #2563eb;
+    font-size: 58px;
+    margin: 25px 0 8px;
+}
+
+.weather-card p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* ========== MAP ========== */
+.map-section .leaflet-container {
+    width: 100%;
+    height: 400px;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+/* ========== FORECAST ========== */
+.forecast-list {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.forecast-list > div {
+    background: #f5f8ff;
+    border: 1px solid #e5edfa;
+    border-radius: 10px;
+    padding: 18px 8px;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.forecast-list > div:hover {
+    background: #eaf2ff;
+    transform: translateY(-3px);
+}
+
+.forecast-list p {
+    font-size: 13px;
+    margin: 8px 0;
+    color: #475569;
+}
+
+/* ========== CHART ========== */
+.chart-section {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.chart-section h2 {
+    margin-bottom: 20px;
+}
+
+/* ========== AIR QUALITY ========== */
+.air-quality-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.air-quality-section h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin: 12px 0 5px;
+}
+
+.air-quality-section h2 {
+    color: #2563eb;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.air-quality-section p {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+/* ========== BUTTONS ========== */
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+/* ========== TABLET ========== */
+@media (max-width: 899px) {
+    .main-content {
+        width: 94%;
+    }
+
+    .forecast-list {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ========== MOBILE ========== */
+@media (max-width: 600px) {
+    .navbar {
+        width: 94%;
+        min-height: 65px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links li {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 30px 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 28px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .weather-card,
+    .map-section,
+    .forecast-section,
+    .chart-section,
+    .air-quality-section {
+        padding: 18px;
+    }
+
+    .forecast-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .map-section .leaflet-container {
+        height: 300px;
+    }
+
+    .weather-card h2 {
+        font-size: 45px;
+    }
+}

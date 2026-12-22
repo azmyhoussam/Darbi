@@ -1,5 +1,5 @@
 import Header from "../components/Header";
-import "../style/Hero.css";
+import "../style/Darbi.css";
 import Map from "../components/Map";
 import useWeather from "../hooks/useWeather";
 import { useState } from "react";
